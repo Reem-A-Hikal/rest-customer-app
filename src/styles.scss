@@ -72,6 +72,16 @@
   --animate-badge-pop: badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+@layer base {
+  :root {
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --duration-slow: 400ms;
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
 .container {
   max-width: var(--container-max);
   margin-inline: auto;
@@ -88,12 +98,6 @@ html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 html[lang="ar"] body {
   font-family: var(--font-body-ar);
 }
@@ -107,7 +111,7 @@ html[lang="ar"] body {
 
   &::after {
     content: "";
-    @apply absolute inset-x-0 bottom-0 h-[0.1rem] origin-left scale-x-0 bg-amber transition-transform duration-300;
+    @apply absolute inset-x-0 bottom-0 h-[0.1rem] origin-left scale-x-0 bg-amber transition-transform duration-(--duration-base);
   }
 
   &:hover {
@@ -115,12 +119,6 @@ html[lang="ar"] body {
 
     &::after {
       @apply scale-x-100;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::after {
-      @apply transition-none;
     }
   }
 
@@ -146,6 +144,51 @@ input:-webkit-autofill:focus {
   }
 }
 
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-charcoal) 25%,
+    color-mix(in srgb, var(--color-paper) 10%, var(--color-charcoal)) 50%,
+    var(--color-charcoal) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s var(--ease-in-out-soft) infinite;
+}
+
+::view-transition-old(root) {
+  animation: route-out var(--duration-fast) var(--ease-in-out-soft) both;
+}
+
+::view-transition-new(root) {
+  animation: route-in var(--duration-base) var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
 @keyframes badge-pop {
   0% {
     transform: scale(1);
@@ -155,5 +198,17 @@ input:-webkit-autofill:focus {
   }
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes route-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
   }
 }
