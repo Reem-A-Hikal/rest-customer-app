@@ -1,6 +1,6 @@
 <section
   id="reviews"
-  class="bg-ink text-paper py-2xl"
+  class="bg-ink text-paper py-xl md:py-2xl"
   aria-labelledby="reviews-heading"
 >
   <div class="container">
@@ -17,7 +17,7 @@
     <div class="grid gap-xl lg:grid-cols-3">
       @for (review of reviews; track review.authorKey) {
         <figure
-          class="mx-lg mt-sm max-w-[26rem] lg:[&:nth-child(2)]:mt-xl lg:[&:nth-child(3)]:mt-2xl"
+          class="lg:mx-lg mt-sm max-w-[26rem] lg:[&:nth-child(2)]:mt-xl lg:[&:nth-child(3)]:mt-2xl"
         >
           <span
             class="block mb-[0.5rem] font-display text-[2.5rem] leading-none text-accent-soft"
