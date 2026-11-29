@@ -99,14 +99,24 @@
         </a>
       </section>
     } @else if (items().length) {
-      <div class="mt-lg grid items-start gap-lg lg:grid-cols-[1fr_24rem]">
+      <div
+        @collapseLeave
+        [@.disabled]="reduceMotion"
+        class="mt-lg grid items-start gap-lg lg:grid-cols-[1fr_24rem]"
+      >
         <section
           [attr.aria-label]="'cart.itemsLabel' | transloco"
           class="flex flex-col gap-md"
         >
-          <ul class="flex flex-col gap-md">
+          <ul class="-mb-md flex flex-col">
             @for (item of displayItems(); track item.productId) {
-              <li>
+              <li
+                @collapseLeave
+                [@collapseEnter]="
+                  item.productId === lastAdded() ? 'new' : 'existing'
+                "
+                class="pb-md"
+              >
                 <app-cart-item-card
                   [item]="item"
                   (increment)="cart.increment(item.productId)"
@@ -151,7 +161,7 @@
       </div>
     } @else {
       <div
-        class="mt-xl flex flex-col items-center gap-md rounded-md border border-outline bg-surface px-md py-xl text-center"
+        class="empty-state-in mt-xl flex flex-col items-center gap-md rounded-md border border-outline bg-surface px-md py-xl text-center"
       >
         <h2 class="font-display text-2xl font-bold">
           {{ "cart.empty.title" | transloco }}

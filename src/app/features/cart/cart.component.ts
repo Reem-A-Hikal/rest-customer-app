@@ -25,6 +25,11 @@ import { CheckoutConfigService } from './services/checkout-config.service';
 import { CartSyncService } from './services/cart-sync.service';
 import { CartChange } from './utils/sync-cart';
 import { HttpErrorResponse } from '@angular/common/http';
+import {
+  collapseEnter,
+  collapseLeave,
+  prefersReducedMotion,
+} from '../../shared/animations/collapse.animation';
 @Component({
   selector: 'app-cart',
   imports: [
@@ -40,8 +45,12 @@ import { HttpErrorResponse } from '@angular/common/http';
   ],
   templateUrl: './cart.component.html',
   styleUrls: ['./cart.component.css'],
+  animations: [collapseLeave, collapseEnter],
 })
 export class CartComponent {
+  protected readonly reduceMotion = prefersReducedMotion();
+  protected readonly lastAdded = signal<number | null>(null);
+
   private readonly checkout = inject(CheckoutConfigService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -108,6 +117,7 @@ export class CartComponent {
   }
 
   protected onAddOn(product: AddOnProduct): void {
+    this.lastAdded.set(product.productId);
     this.cart.addItem(product, 1);
   }
 
