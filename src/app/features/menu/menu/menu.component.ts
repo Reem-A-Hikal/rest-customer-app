@@ -18,6 +18,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { localizedName, LocalizedNamePipe } from '../../../core/i18n/localized';
 import { toCartItem } from '../../cart/utils/to-cart-item';
+import { MenuSkeletonComponent } from '../components/menu-skeleton/menu-skeleton.component';
 @Component({
   selector: 'app-menu',
   imports: [
@@ -25,6 +26,7 @@ import { toCartItem } from '../../cart/utils/to-cart-item';
     DishCardFeaturedComponent,
     AppHeaderComponent,
     CategoryTabsComponent,
+    MenuSkeletonComponent,
     TranslocoPipe,
     LocalizedNamePipe,
   ],

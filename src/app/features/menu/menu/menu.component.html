@@ -3,11 +3,10 @@
 <app-header [showMenuToggle]="false" />
 
 @if (loading()) {
-  <output
-    class="flex min-h-[50vh] items-center justify-center bg-ink text-warm-grey"
-  >
-    {{ "menu.loading" | transloco }}
-  </output>
+  <main aria-busy="true">
+    <output class="sr-only">{{ "menu.loading" | transloco }}</output>
+    <app-menu-skeleton />
+  </main>
 } @else if (errorKey) {
   <div
     class="flex min-h-[50vh] flex-col items-center justify-center gap-sm bg-ink text-paper"
