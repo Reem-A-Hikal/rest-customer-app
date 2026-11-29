@@ -6,7 +6,11 @@ import {
   provideAppInitializer,
   inject,
 } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
@@ -32,6 +36,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'enabled',
       }),
+      withViewTransitions({ skipInitialTransition: true }),
     ),
     provideStore({ cart: cartReducer }),
     provideEffects([CartEffects]),

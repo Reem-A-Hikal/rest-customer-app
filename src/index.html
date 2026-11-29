@@ -13,8 +13,123 @@
       href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <link
+      rel="preload"
+      href="i18n/en.json"
+      as="fetch"
+      type="application/json"
+      crossorigin
+    />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1c1815;
+      }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #1c1815;
+        color: #e0b26a;
+        transition: opacity 0.3s ease-out;
+      }
+      .boot--hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot svg {
+        width: 9rem;
+        height: auto;
+        overflow: visible;
+        opacity: 0;
+        animation: boot-in 0.3s ease-out 0.15s forwards;
+      }
+      .boot-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+      .boot-steam {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        opacity: 0.7;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .boot-steam {
+          opacity: 0;
+          animation: boot-steam 2.4s ease-in-out infinite;
+        }
+        .boot-steam:nth-child(2) {
+          animation-delay: 0.4s;
+        }
+        .boot-steam:nth-child(3) {
+          animation-delay: 0.8s;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot svg {
+          animation: none;
+          opacity: 1;
+        }
+      }
+      @keyframes boot-in {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-steam {
+        0% {
+          opacity: 0;
+          transform: translateY(10px) scaleY(0.9);
+        }
+        30% {
+          opacity: 0.85;
+        }
+        75% {
+          opacity: 0;
+          transform: translateY(-30px) scaleY(1.05);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <output id="boot" class="boot">
+      <span class="boot-sr">Loading…</span>
+      <svg viewBox="40 36 240 216" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path class="boot-steam" d="M120 90c-10-14 10-20 0-34" />
+          <path class="boot-steam" d="M160 84c-10-14 10-22 0-36" />
+          <path class="boot-steam" d="M200 90c-10-14 10-20 0-34" />
+        </g>
+        <ellipse cx="160" cy="230" rx="112" ry="14" fill="#221e17" />
+        <ellipse
+          cx="160"
+          cy="222"
+          rx="96"
+          ry="10"
+          stroke="currentColor"
+          stroke-width="2.5"
+        />
+        <path
+          d="M64 210c0-58 43-105 96-105s96 47 96 105"
+          stroke="currentColor"
+          stroke-width="3"
+        />
+        <circle cx="160" cy="99" r="6" stroke="currentColor" stroke-width="3" />
+      </svg>
+    </output>
+    <app-root> </app-root>
   </body>
 </html>

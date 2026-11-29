@@ -13,18 +13,21 @@
 
 .steam-line {
   transform-origin: center bottom;
+  animation: steam-rise 5s ease-in-out infinite;
 }
-@media (prefers-reduced-motion: no-preference) {
+.steam-line:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.steam-line:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .steam-line {
-    animation: steam-rise 5s ease-in-out infinite;
-  }
-  .steam-line:nth-child(2) {
-    animation-delay: 0.6s;
-  }
-  .steam-line:nth-child(3) {
-    animation-delay: 1.2s;
+    animation: none;
   }
 }
+
 @keyframes steam-rise {
   0% {
     opacity: 0;
