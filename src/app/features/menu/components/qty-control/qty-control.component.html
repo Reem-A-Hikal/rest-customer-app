@@ -1,42 +1,55 @@
-@if (quantity === 0) {
-  <button
-    type="button"
-    appFlyToCart
-    (click)="add.emit()"
-    [attr.aria-label]="
-      (name ? 'qty.addNamed' : 'qty.add') | transloco: { name }
-    "
-    class="grid h-10 w-10 place-items-center rounded-full border border-paper/30 text-paper transition-colors hover:border-accent-soft hover:text-accent-soft"
-  >
-    <span aria-hidden="true">+</span>
-  </button>
-} @else {
-  <div
-    class="flex items-center gap-1 rounded-full border border-flame bg-ink px-2 py-1"
-  >
-    <button
-      type="button"
-      (click)="decrement.emit()"
-      [attr.aria-label]="
-        (name ? 'qty.decreaseNamed' : 'qty.decrease') | transloco: { name }
-      "
-      class="h-6 w-6 rounded-full text-signature-soft"
-    >
-      <span aria-hidden="true">−</span>
-    </button>
-    <span class="text-sm font-bold text-signature-soft">{{ quantity }}</span>
+<div
+  class="flex h-10 items-center overflow-hidden rounded-full border transition-[width,border-color,background-color] duration-(--duration-base) ease-(--ease-out-soft)"
+  [class]="
+    quantity === 0
+      ? 'w-10 border-paper/30 hover:border-accent-soft'
+      : 'w-[5.5rem] border-flame bg-ink'
+  "
+>
+  @if (quantity === 0) {
     <button
       type="button"
       appFlyToCart
-      [disabled]="atMax"
-      (click)="increment.emit()"
+      [class.qty-fade]="toggled"
+      (click)="add.emit()"
       [attr.aria-label]="
-        (name ? 'qty.increaseNamed' : 'qty.increase') | transloco: { name }
+        (name ? 'qty.addNamed' : 'qty.add') | transloco: { name }
       "
-      [attr.title]="atMax ? ('qty.max' | transloco: { max }) : null"
-      class="h-6 w-6 rounded-full text-signature-soft disabled:cursor-not-allowed disabled:opacity-40"
+      class="grid h-full w-10 flex-none place-items-center rounded-full text-paper transition-[color,transform] duration-(--duration-fast) hover:text-accent-soft active:scale-90 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-soft"
     >
       <span aria-hidden="true">+</span>
     </button>
-  </div>
-}
+  } @else {
+    <div
+      [class.qty-fade]="toggled"
+      class="flex w-[calc(5.5rem-2px)] flex-none items-center justify-between px-1"
+    >
+      <button
+        type="button"
+        (click)="decrement.emit()"
+        [attr.aria-label]="
+          (name ? 'qty.decreaseNamed' : 'qty.decrease') | transloco: { name }
+        "
+        class="h-7 w-7 rounded-full text-signature-soft transition-transform duration-(--duration-fast) active:scale-90 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-soft"
+      >
+        <span aria-hidden="true">−</span>
+      </button>
+      <span class="font-bold text-center text-signature-soft">{{
+        quantity
+      }}</span>
+      <button
+        type="button"
+        appFlyToCart
+        [disabled]="atMax"
+        (click)="increment.emit()"
+        [attr.aria-label]="
+          (name ? 'qty.increaseNamed' : 'qty.increase') | transloco: { name }
+        "
+        [attr.title]="atMax ? ('qty.max' | transloco: { max }) : null"
+        class="h-7 w-7 rounded-full text-signature-soft transition-transform duration-(--duration-fast) enabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-soft"
+      >
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+  }
+</div>
