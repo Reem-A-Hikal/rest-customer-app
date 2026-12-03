@@ -66,16 +66,6 @@
         "areaLabel": "Delivery only"
       }
     },
-    "picks": {
-      "marker": "Tonight's picks",
-      "heading": "Chef's picks for tonight",
-      "cta": "See the full menu",
-      "serving": {
-        "hot": "Served hot",
-        "cold": "Served chilled",
-        "sweet": "Dessert"
-      }
-    },
     "kitchen": {
       "marker": "Course One",
       "heading": "The kitchen you'll never stand in",

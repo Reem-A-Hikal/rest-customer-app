@@ -8,7 +8,6 @@ import { MenuCtaSectionComponent } from './components/menu-cta-section/menu-cta-
 import { StandardsSectionComponent } from './components/standards-section/standards-section.component';
 import { ReviewsSectionComponent } from './components/reviews-section/reviews-section.component';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { TonightsPicksSectionComponent } from './components/tonights-picks-section/tonights-picks-section.component';
 
 @Component({
   selector: 'app-home',
@@ -21,8 +20,7 @@ import { TonightsPicksSectionComponent } from './components/tonights-picks-secti
     MenuCtaSectionComponent,
     StandardsSectionComponent,
     ReviewsSectionComponent,
-    TonightsPicksSectionComponent,
-    TranslocoPipe,
+    TranslocoPipe
   ],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
