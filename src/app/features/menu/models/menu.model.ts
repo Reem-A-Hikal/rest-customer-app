@@ -10,6 +10,13 @@ export enum ProductStatus {
   Archived = 2,
 }
 
+export enum ServingStyle {
+  None = 0,
+  Hot = 1,
+  Cold = 2,
+  Sweet = 3,
+}
+
 export interface Category {
   categoryId: number;
   name: string;
@@ -30,6 +37,7 @@ export interface Product {
   preparationTime: number;
   calories: number | null;
   status: ProductStatus;
+  servingStyle?: ServingStyle;
   isPromoted: boolean;
   discountPercent: number;
   discountedPrice: number;
