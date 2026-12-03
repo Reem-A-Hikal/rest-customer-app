@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+
+article {
+  --aura: var(--color-accent-soft);
+  --aura-soft: color-mix(in srgb, var(--color-accent-soft) 30%, transparent);
+}
+article[data-serving="cold"] {
+  --aura: var(--color-signature-soft);
+  --aura-soft: color-mix(in srgb, var(--color-signature-soft) 40%, transparent);
+}
+article[data-serving="sweet"] {
+  --aura: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-paper));
+}
+
+.plate {
+  border: 1px solid var(--aura);
+  box-shadow:
+    0 0 0 8px var(--color-ink),
+    0 0 0 9px var(--aura-soft),
+    0 24px 28px -18px #000;
+}
+.num {
+  color: transparent;
+  line-height: 1;
+  -webkit-text-stroke: 1px var(--aura-soft);
+}
+.dots {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--aura-soft);
+  transform: translateY(-0.3rem);
+}
+.price {
+  color: var(--aura);
+}
+.chip {
+  color: var(--aura);
+  border: 1px solid var(--aura-soft);
+}
+.steam,
+.fx {
+  color: var(--aura);
+}
+
+@media (min-width: 64rem) {
+  .ctl {
+    position: absolute;
+    top: 15.75rem;
+    inset-inline-start: 12.875rem;
+  }
+}
+
+.st {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: 0;
+  animation: rise 4s ease-in-out infinite;
+}
+.st:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.st:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+.gl {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.g2 {
+  animation-delay: 1s;
+}
+.g3 {
+  animation-delay: 2s;
+}
+
+.drop {
+  fill: var(--color-paper);
+  opacity: 0.6;
+}
+
+.sp {
+  fill: var(--color-paper);
+  opacity: 0;
+  animation: fall 5s ease-in infinite;
+}
+.sp:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.sp:nth-child(3) {
+  animation-delay: 1.6s;
+}
+.sp:nth-child(4) {
+  animation-delay: 2.4s;
+}
+.sp:nth-child(5) {
+  animation-delay: 3.2s;
+}
+.sp:nth-child(6) {
+  animation-delay: 4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st,
+  .gl,
+  .sp {
+    animation: none;
+  }
+  .st {
+    opacity: 0.5;
+  }
+  .gl {
+    opacity: 0.8;
+  }
+  .sp {
+    opacity: 0.7;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
