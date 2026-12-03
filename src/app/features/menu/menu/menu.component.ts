@@ -17,7 +17,6 @@ import { CategoryTabsComponent } from '../components/category-tabs/category-tabs
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { localizedName, LocalizedNamePipe } from '../../../core/i18n/localized';
-import { toCartItem } from '../../cart/utils/to-cart-item';
 import { MenuSkeletonComponent } from '../components/menu-skeleton/menu-skeleton.component';
 @Component({
   selector: 'app-menu',
@@ -147,21 +146,7 @@ export class MenuComponent implements OnInit, OnDestroy {
   }
 
   protected onCartIntent(intent: DishCartIntent): void {
-    switch (intent.type) {
-      case 'add':
-        return this.cartFacade.addItem(toCartItem(intent.product), 1);
-
-      case 'increment':
-        return this.cartFacade.increment(intent.productId);
-
-      case 'decrement':
-        return this.cartFacade.decrement(intent.productId);
-
-      default: {
-        const _exhaustiveCheck: never = intent;
-        return _exhaustiveCheck;
-      }
-    }
+    this.cartFacade.handleDishIntent(intent);
   }
 
   ngOnDestroy(): void {

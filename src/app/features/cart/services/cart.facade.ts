@@ -9,6 +9,8 @@ import {
 } from '../../../store/cart/cart.selectors';
 import { CartItem } from '../../../shared/models/cart-item.model';
 import { CartActions } from '../../../store/cart/cart.actions';
+import { toCartItem } from '../utils/to-cart-item';
+import { DishCartIntent } from '../../menu/models/dish-cart-intent.model';
 
 @Injectable({
   providedIn: 'root',
@@ -40,6 +42,24 @@ export class CartFacade {
 
   addItem(item: Omit<CartItem, 'quantity'>, quantity: number): void {
     this.store.dispatch(CartActions.addItem({ item, quantity }));
+  }
+
+  handleDishIntent(intent: DishCartIntent): void {
+    switch (intent.type) {
+      case 'add':
+        return this.addItem(toCartItem(intent.product), 1);
+
+      case 'increment':
+        return this.increment(intent.productId);
+
+      case 'decrement':
+        return this.decrement(intent.productId);
+
+      default: {
+        const _exhaustiveCheck: never = intent;
+        return _exhaustiveCheck;
+      }
+    }
   }
 
   increment(productId: number): void {
